@@ -98,7 +98,7 @@ def read_file_in_workdir(
     file_path: Annotated[str, "The path to the file you wish to read. Can be relative or absolute. file_path must be inside working dir."]
 ) -> str:
     """Returns the contents of a text file as a single string."""
-    :emit_invocation('INBOX', file_path)
+    emit_invocation('INBOX', file_path)
     check_permitted_path(file_path)
     return _read_file_impl(file_path)
 
