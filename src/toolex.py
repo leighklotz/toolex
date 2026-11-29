@@ -586,7 +586,7 @@ if __name__ == "__main__":
     parser.add_argument("--engine", choices=["host", "podman"], default="host",
                         help="Execution engine for modules with a configure() hook (minishell)")
     parser.add_argument("--drop-tool-reasoning", action="store_true")
-    parser.add_argument("--total-iterations", type=int, default=30)
+    parser.add_argument("--total-iterations", type=int, default=100)
     args = parser.parse_args()
 
     try:
