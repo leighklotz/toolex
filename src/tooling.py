@@ -10,9 +10,6 @@ from typing import Dict, List, Optional, Any, Callable
 from functools import wraps
 from dataclasses import dataclass
 
-ASTERISK_EMOJI = "\u2733\uFE0F"  # ✳️  color
-ASTERISK_TEXT  = "\u2733\uFE0E"  # ✳︎  text presentation
-
 ICON_EMOJI = {
     'ROBOT'      : "\U0001F916\ufe0f",  # 🤖️
     'X'          : "\u274C\ufe0f",      # ❌️

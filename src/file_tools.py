@@ -173,7 +173,7 @@ def edit_file_anywhere(
     except Exception as e:
         return f"Error editing {file_path=}: {e}"
 
-@tool(capabilities="read", path_args=frozenset({"file_pattern"}))
+@tool(capabilities="search", path_args=frozenset({"file_pattern"}))
 def search_files_in_workdir(
     file_pattern: Annotated[str, "A glob pattern to match files (e.g., '*.py' or './src/*.txt'). file_pattern must be inside working dir."],
     search_string: Annotated[str, "The literal text string you are looking for within the files."],
@@ -183,7 +183,7 @@ def search_files_in_workdir(
     emit_invocation('SEARCH_ALPHA' if case_insensitive else 'SEARCH', search_string=search_string, file_pattern=file_pattern)
     return _search_files_impl(file_pattern, search_string, case_insensitive, check_fn=check_permitted_path)
 
-@tool(capabilities="read_anywhere", path_args=frozenset({"file_pattern"}))
+@tool(capabilities="search_anywhere", path_args=frozenset({"file_pattern"}))
 def search_files_anywhere(
     file_pattern: Annotated[str, "A glob pattern to match files (e.g., '*.py' or './src/*.txt')."],
     search_string: Annotated[str, "The literal text string you are looking for within the files."],
@@ -193,7 +193,7 @@ def search_files_anywhere(
     emit_invocation('SEARCH_ALPHA' if case_insensitive else 'SEARCH', search_string=search_string, file_pattern=file_pattern)
     return _search_files_impl(file_pattern, search_string, case_insensitive,
                               check_fn=functools.partial(check_permitted_path, contain=False))
-@tool(capabilities="read", path_args=frozenset({"file_pattern"}))
+@tool(capabilities="search", path_args=frozenset({"file_pattern"}))
 def read_files_in_workdir(
     file_pattern: Annotated[str, "A glob pattern selecting the files to read, relative or absolute, e.g. 'README.md', 'doc/*.md', '*.py'. Every matched file must be inside the working dir and match the permitted path patterns."]
 ) -> str:
