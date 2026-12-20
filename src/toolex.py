@@ -440,7 +440,8 @@ def main(args):
         if messages and messages[-1].get("role") == "assistant" and not messages[-1].get("tool_calls"):
             print(MAGIC_HEADER)
             print(json.dumps(messages, default=str))
-            emit_invocation('SPARKLES', f"{round_n}/{args.total_iterations}")
+            # experimental newline after teach tool round
+            emit_invocation('SPARKLES', f"{round_n}/{args.total_iterations}\n")
             break
 
         try:
@@ -556,7 +557,8 @@ def main(args):
                     "tool_call_id": call["id"],
                     "content": json.dumps(result, default=str)
                 })
-                emit_invocation('SPARKLES', f"{round_n}/{args.total_iterations}")
+                # experimental newline after teach tool round
+                emit_invocation('SPARKLES', f"{round_n}/{args.total_iterations}\n")
         elif choice.get("finish_reason", '').lower() == 'stop':
             # Final Response
             messages.append(choice["message"])

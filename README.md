@@ -146,6 +146,8 @@ For tools that interact with the filesystem, you can restrict access to specific
 | :--- | :--- | :--- |
 | `read` / `write` | workspace | Contained in `--workspace-dir`; patterns match workspace-relative paths |
 | `read_anywhere` / `write_anywhere` | host | Patterns match resolved absolute paths; dominates the scoped twin |
+| `search` | workspace | Search for strings in files. Contained in `--workspace-dir`; patterns match workspace-relative paths |
+| `search_anywhere` | host | Search for strings in files anywhere. Patterns match resolved absolute paths; dominates the scoped twin |
 | `edit` / `edit_anywhere` | workspace / host | Mutating like the write family; used by the file-edit tools |
 | `delete` / `delete_anywhere` | workspace / host | Mutating like the write family; minishell-only: `rm` moves a single file to `.trash/` (no permanent delete inside the sandbox). `delete_anywhere` matches resolved absolute paths and dominates the scoped twin |
 | `all` | both | Every capability at once, with the given patterns (the CLI's `all` is normalized to the `*` wildcard internally) |
