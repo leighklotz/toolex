@@ -236,7 +236,11 @@ def emit_invocation(tool_icon_name: str, *args, **kwargs) -> None:
             parts.append(f"{k}={v!r}")
 
     icons = ICON_EMOJI if os.getenv("HX_ICON_STYLE", "emoji") == "emoji" else ICON_TEXT
-    line = f"{icons['ROBOT']}{icons[tool_icon_name]} {' '.join(parts)}"
+    # hack to avoid newline at end of inference turn
+    if tool_icon_name == 'SPARKLES':
+        line = f"{icons['ROBOT']}{icons[tool_icon_name]}{' '.join(parts)}"
+    else:
+        line = f"\n{icons['ROBOT']}{icons[tool_icon_name]}{' '.join(parts)}"
     print(line, file=sys.stderr, flush=True, end='')
 
 
