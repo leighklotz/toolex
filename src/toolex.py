@@ -64,7 +64,7 @@ def generate_openai_schema(obj):
                     break
 
         # Determine JSON Type mapping
-        mapping = {str: "string", int: "integer", float: "number", bool: "boolean"}
+        mapping = {str: "string", int: "integer", float: "number", bool: "bool"}
 
         if origin in (list, tuple, set) or (origin is None and hasattr(ann, '__origin__') and ann.__origin__ in (list, tuple, set)):
             json_type = "array"
@@ -351,7 +351,7 @@ def _build_session_preamble(permission_map: Dict[str, Dict[str, List[str]]]) -> 
                     parts.append(f"writable files: {', '.join(writable)}")
     if not parts:
         return ""
-    return "Permissions — " + "; ".join(parts) + "."
+    return "Tool Permissions — " + "; ".join(parts) + "."
 
 
 def main(args):
@@ -564,8 +564,17 @@ def main(args):
             print(json.dumps(messages, default=str))
             emit_invocation('SPARKLES', f"{round_n}/{args.total_iterations}")
             break
+        elif choice.get("finish_reason", '').lower() == 'length':
+            # The model hit its token limit. Emit the partial assistant message
+            # as a terminal response instead of crashing the pipeline.
+            logger.warning("Model response was truncated (finish_reason=length); emitting partial response.")
+            messages.append(choice["message"])
+            print(MAGIC_HEADER)
+            print(json.dumps(messages, default=str))
+            emit_invocation('SPARKLES', f"{round_n}/{args.total_iterations}")
+            break
         else:
-            raise ValueError(f"finish_reason={choice.get("finish_reason", '')}")
+            raise ValueError(f"finish_reason={choice.get('finish_reason', '')}")
 
 
     else:
