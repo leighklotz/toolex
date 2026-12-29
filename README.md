@@ -2,7 +2,9 @@
 
 `toolex` is a lightweight framework that turns ordinary Python functions into LLM‑ready tools that can be called from an OpenAI‑compatible API. The framework is intentionally small, making it easy to add new tools and keep your codebase self‑contained.
 
-`toolex` is designed to be a part of [`answer`](https://github.com/leighklotz/answer). Below is standalone documentation.
+`toolex` is a companion to [`answer`](https://github.com/leighklotz/answer). 
+
+The `toolex` loop is a bounded chat-completion/tool-calling loop: it sends the accumulated history to the specified OpenAPI, executes requested tools, and appends each serialized result—or error—as a tool message. It ends when the model stops, is truncated, repeats a tool-call sequence, hits an API error, or exhausts --total-iterations; final output is the magic-header-prefixed JSON history.
 
 ## Project layout
 ```text
@@ -261,3 +263,13 @@ Only `> /dev/null`, `2>/dev/null`, and `2>&1` are honored. Any other `>` target 
 ```bash
 ./toolex.sh --tools git "What's up?"
 ```
+
+# Main choices made:
+
+- Treat the parsed --tools permission map as the single source of truth.
+- Configure modules before generating schemas so runtime grants match exposed tools.
+- Use wildcard, all, and any capability rules to decide tool visibility.
+- Enforce capabilities and path patterns again at execution time, failing closed.
+- Check only path-designated arguments against patterns, leaving other strings untouched.
+- Use qualified tool names for routing and canonical JSON for stall detection.
+- Emit partial responses on truncation rather than crashing.
