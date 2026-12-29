@@ -264,8 +264,7 @@ Only `> /dev/null`, `2>/dev/null`, and `2>&1` are honored. Any other `>` target 
 ./toolex.sh --tools git "What's up?"
 ```
 
-# Main choices made:
-
+# Toolex Design
 - Treat the parsed --tools permission map as the single source of truth.
 - Configure modules before generating schemas so runtime grants match exposed tools.
 - Use wildcard, all, and any capability rules to decide tool visibility.
@@ -273,3 +272,8 @@ Only `> /dev/null`, `2>/dev/null`, and `2>&1` are honored. Any other `>` target 
 - Check only path-designated arguments against patterns, leaving other strings untouched.
 - Use qualified tool names for routing and canonical JSON for stall detection.
 - Emit partial responses on truncation rather than crashing.
+
+## Toolex Loop Data Path
+- **State across iterations:** `messages` is the evolving conversation state. The entire list is sent to the LLM each round and accumulates the system permission preamble, assistant tool-call messages (optionally reasoning), and tool results/errors. `executed_states` separately persists canonical tool-call names/arguments for infinite-loop detection; tool schemas and permission mappings remain fixed.
+- **Main choices:** Permissions are used both to filter exposed tools and to enforce capability/path checks during execution. Each round either executes requested tool calls and appends their serialized results, or terminates on a final/partial response, stall detection, or iteration exhaustion.
+- **Returned output:** On normal completion, toolex prints `MAGIC_HEADER` followed by JSON serialization of the **entire `messages` history**, including the final assistant response.
