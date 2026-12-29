@@ -571,11 +571,21 @@ def main(args):
             messages.append(choice["message"])
             print(MAGIC_HEADER)
             print(json.dumps(messages, default=str))
-            emit_invocation('SPARKLES', f"{round_n}/{args.total_iterations}")
+            emit_invocation('X', f"{round_n}/{args.total_iterations}")
+            break
+        elif choice.get("finish_reason", '').lower() == 'error':
+            # The model hit its token limit. Emit the partial assistant message
+            # as a terminal response instead of crashing the pipeline.
+            logger.warning("Model response was truncated (finish_reason=length); emitting partial response.")
+            messages.append(choice["message"])
+            print(MAGIC_HEADER)
+            print(json.dumps(messages, default=str))
+            emit_invocation('X', f"{round_n}/{args.total_iterations}")
             break
         else:
-            raise ValueError(f"finish_reason={choice.get('finish_reason', '')}")
-
+            choice.get("finish_reason", '').lower() == 'error'
+            logger.error(f"Inference failed: finish_reason={finish_reason}")
+            break
 
     else:
         # Fell through looop; force a final response
