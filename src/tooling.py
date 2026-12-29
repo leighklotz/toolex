@@ -16,7 +16,7 @@ ICON_EMOJI = {
     'SANDBOX'    : "\U0001F3D6\ufe0f",  # 🏖️️
     'COCOSHELL'  : "\U0001F965\ufe0f",  # 🥥
     'INBOX'      : "\U0001F4E5\ufe0f",  # 📥
-    'MULTIINBOX' : "\U0001F4E5\ufe0f\u2733\ufe0f",  # 📥✳️ 
+    'MULTIINBOX' : "\U0001F4E5\ufe0f\u2733\ufe0f",  # 📥✳️
     'SAVE'       : "\U0001F4BE\ufe0f",  # 💾
     'WRITE'      : "\U0000270F\ufe0f",  # ✏️
     'SEARCH'     : "\U0001F50D\ufe0f",  # 🔍
@@ -32,7 +32,7 @@ ICON_TEXT = {
     'SANDBOX'    : "\U0001F3D6\ufe0e",  # 🏖︎️
     'COCOSHELL'  : "\U0001F965\ufe0e",  # 🥥︎
     'INBOX'      : "\U0001F4E5\ufe0e",  # 📥︎
-    'MULTIINBOX' : "\U0001F4E5\ufe0e\u2733\ufe0e",  # 📥︎✳︎ 
+    'MULTIINBOX' : "\U0001F4E5\ufe0e\u2733\ufe0e",  # 📥︎✳︎
     'SAVE'       : "\U0001F4BE\ufe0e",  # 💾︎
     'WRITE'      : "\u270F\ufe0e",      # ✒︎
     'SEARCH'     : "\U0001F50D\ufe0e",  # 🔍︎
@@ -135,8 +135,7 @@ def bash_wrap(name: str, cmd: List[str]):
 
             arg_payload = str(payload).strip() if payload is not None else ""
 
-            rocket = ICON_EMOJI['ROCKET']if os.getenv("HX_ICON_STYLE", "emoji") == "emoji" else ICON_TEXT['ROCKET']
-            print(f"{rocket}{' '.join(cmd)} {arg_payload}", file=sys.stderr, end='', flush=True)
+            emit_invocation('ROCKET', ' '.join(cmd), arg_payload)
             return run_bash_tool(name, cmd, arg_payload)
         return wrapper
     return decorator
@@ -277,4 +276,3 @@ class OperandDenied(ToolError):
         super().__post_init__()
 
 class ToolFailed(ToolError): pass
-
