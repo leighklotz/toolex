@@ -23,6 +23,7 @@ ICON_EMOJI = {
     'SEARCHCASE' : "\U00001F521\ufe0f", # 🔍🔡
     'SPARKLES'   : "\u2728\ufe0f",      # ✨
     'ROCKET'     : "\u0001F680\ufe0f",  # 🚀
+    'DOCUMENTATION': "\U0001F4DC\ufe0f" # 📜️
 }
 
 ICON_TEXT = {
@@ -37,7 +38,8 @@ ICON_TEXT = {
     'SEARCH'     : "\U0001F50D\ufe0e",  # 🔍︎
     'SEARCHCASE' : "\U0001F50D\ufe0e\U00001F521\ufe0f", #🔍︎🔡︎︎
     'SPARKLES'   : "\u2728\ufe0e",      # ✨︎
-    'ROCKET'     : "\U0001F680\ufe0e"   # 🚀︎
+    'ROCKET'     : "\U0001F680\ufe0e",  # 🚀︎
+    'DOCUMENTATION': "\U0001F4DC\ufe0e" # 📜︎
 }
 
 
